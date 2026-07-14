@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "GraphGST AI"
+version = "1.0.0"
+id = "artifacts/graphgst-ai"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19240
+
+[services.development]
+run = "pnpm --filter @workspace/graphgst-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/graphgst-ai", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/graphgst-ai/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19240"
+BASE_PATH = "/"

@@ -1,0 +1,445 @@
+Build a production-quality enterprise SaaS web application called "GraphGST AI – Autonomous GST Compliance Employee."
+
+This is NOT a dashboard application.
+
+This is NOT a chatbot.
+
+This is NOT an analytics tool.
+
+The product should feel like an AI employee that owns GST compliance work from detection to resolution.
+
+---------------------------------------------------------
+
+PROBLEM
+
+Businesses lose Input Tax Credit (ITC) because of:
+
+• Missing invoices
+• GST mismatches
+• Vendor non-compliance
+• Manual reconciliation
+• Excel-based tracking
+• Delayed follow-ups
+
+Finance teams manually compare GST returns every month which takes several days and is error-prone.
+
+Current GST software only detects problems.
+
+Our platform detects, plans, coordinates and resolves GST compliance issues.
+
+---------------------------------------------------------
+
+TARGET USERS
+
+• Finance Manager
+• CFO
+• Chartered Accountant
+• Tax Consultant
+• Enterprise Finance Team
+
+---------------------------------------------------------
+
+CORE IDEA
+
+The user uploads:
+
+• GSTR-1
+• GSTR-2B
+• GSTR-3B
+
+The system:
+
+1. Cleans and validates data
+2. Builds a Knowledge Graph
+3. Performs GST reconciliation
+4. Detects invoice mismatches
+5. Detects missing invoices
+6. Calculates ITC at Risk
+7. Identifies risky vendors
+8. Creates Compliance Cases
+9. Generates Recovery Strategies
+10. Coordinates actions
+11. Requests approvals
+12. Tracks case resolution
+13. Updates dashboard
+14. Helps recover ITC
+
+---------------------------------------------------------
+
+APPLICATION FLOW
+
+Login
+
+↓
+
+Mission Control
+
+↓
+
+Upload GST Files
+
+↓
+
+Run Reconciliation
+
+↓
+
+Knowledge Graph Generated
+
+↓
+
+Compliance Cases Created
+
+↓
+
+AI Recovery Strategy
+
+↓
+
+Actions Generated
+
+↓
+
+Manager Approval
+
+↓
+
+Vendor Follow-up
+
+↓
+
+Resolution Tracking
+
+↓
+
+ITC Recovered
+
+---------------------------------------------------------
+
+MAIN MODULES
+
+1.
+
+Mission Control
+
+Display:
+
+Today's Mission
+
+Current AI Activities
+
+ITC at Risk
+
+Recoverable ITC
+
+Pending Approvals
+
+Active Cases
+
+Cases Resolved
+
+AI Timeline
+
+Current Tasks
+
+2.
+
+Compliance Cases
+
+Each GST mismatch automatically becomes a Case.
+
+Each Case contains:
+
+Case ID
+
+Vendor
+
+ITC Amount
+
+Priority
+
+Status
+
+Recovery Plan
+
+Timeline
+
+Owner
+
+Confidence Score
+
+Business Impact
+
+3.
+
+Operations Board
+
+Kanban Board
+
+Columns:
+
+Queued
+
+Planning
+
+Executing
+
+Waiting
+
+Escalated
+
+Resolved
+
+4.
+
+Action Center
+
+AI-generated actions:
+
+Draft Email
+
+Schedule Reminder
+
+Generate Audit Report
+
+Request Approval
+
+Escalate Vendor
+
+Track Progress
+
+5.
+
+Knowledge Graph
+
+Visualize relationships:
+
+Vendor
+
+Invoice
+
+Buyer
+
+GST Return
+
+Compliance Case
+
+Task
+
+Approval
+
+Reminder
+
+Resolution
+
+Clicking a node should explain:
+
+Business Impact
+
+Relationships
+
+Current Workflow
+
+6.
+
+Vendor Intelligence
+
+Risk Score
+
+Compliance Score
+
+Historical Behaviour
+
+Recovery Probability
+
+Pending Cases
+
+Average Response Time
+
+7.
+
+AI GST Copilot
+
+Allow users to ask:
+
+Which vendor is highest risk?
+
+How much ITC is recoverable?
+
+What actions should finance take today?
+
+Explain Vendor ABC.
+
+Generate Executive Summary.
+
+Generate Recovery Strategy.
+
+8.
+
+Approvals
+
+Queue of AI actions requiring human approval.
+
+Approve
+
+Reject
+
+Modify
+
+View AI Reasoning
+
+9.
+
+Reports
+
+Generate:
+
+Executive Summary
+
+Risk Report
+
+Compliance Report
+
+CSV Export
+
+PDF Export
+
+10.
+
+Alerts
+
+High-risk Vendor
+
+Approval Required
+
+Deadline Approaching
+
+Vendor Responded
+
+Case Resolved
+
+ITC Recovered
+
+---------------------------------------------------------
+
+AUTONOMOUS AI EMPLOYEE
+
+The AI continuously:
+
+Monitors GST data
+
+Detects risks
+
+Creates compliance cases
+
+Prioritizes work
+
+Plans recovery
+
+Drafts vendor emails
+
+Schedules reminders
+
+Tracks progress
+
+Requests approvals
+
+Escalates unresolved cases
+
+Closes resolved cases
+
+Humans only supervise important decisions.
+
+---------------------------------------------------------
+
+TECH STACK
+
+Frontend
+
+React
+TypeScript
+TailwindCSS
+Shadcn UI
+
+Backend
+
+FastAPI
+Python
+Pandas
+
+Database
+
+PostgreSQL
+
+Neo4j
+
+AI
+
+Gemini API
+
+Deployment
+
+Docker
+Vercel
+
+---------------------------------------------------------
+
+DESIGN
+
+Modern Enterprise SaaS
+
+Inspired by:
+
+Stripe
+
+Linear
+
+Ramp
+
+Retool
+
+Vercel
+
+Palantir
+
+Use:
+
+Professional spacing
+
+Large cards
+
+Rounded corners
+
+Minimal gradients
+
+Beautiful typography
+
+Dark mode
+
+Responsive layout
+
+No glassmorphism
+
+No flashy colors
+
+No AI-generated looking UI
+
+---------------------------------------------------------
+
+DEMO DATA
+
+Support uploading:
+
+gstr1.csv
+
+gstr2b.csv
+
+gstr3b.csv
+
+If backend is unavailable, use realistic mock data while preserving the complete autonomous workflow.
+
+---------------------------------------------------------
+
+FINAL PRODUCT MESSAGE
+
+GraphGST AI is an Autonomous GST Compliance Employee that continuously detects GST compliance issues, builds a knowledge graph, creates compliance cases, generates recovery strategies, coordinates actions, requests approvals when necessary, tracks progress, and helps businesses recover blocked Input Tax Credit while finance teams remain in control of critical decisions.
