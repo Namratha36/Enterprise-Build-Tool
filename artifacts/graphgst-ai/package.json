@@ -73,5 +73,11 @@
     "vite": "catalog:",
     "wouter": "^3.3.5",
     "zod": "catalog:"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.11.2",
+    "d3-force": "^3.0.0",
+    "d3-shape": "^3.2.0",
+    "jspdf": "^4.2.1"
   }
 }

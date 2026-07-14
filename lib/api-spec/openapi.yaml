@@ -3,13 +3,37 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: GraphGST AI API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: mission-control
+    description: Mission control summary
+  - name: vendors
+    description: Vendor intelligence
+  - name: invoices
+    description: Invoice records
+  - name: cases
+    description: Compliance cases
+  - name: actions
+    description: AI-generated actions
+  - name: approvals
+    description: Human-in-the-loop approvals
+  - name: alerts
+    description: System alerts
+  - name: knowledge-graph
+    description: Knowledge graph visualization
+  - name: reports
+    description: Generated reports
+  - name: uploads
+    description: GST file uploads
+  - name: reconciliation
+    description: Reconciliation engine
+  - name: copilot
+    description: AI GST Copilot
 paths:
   /healthz:
     get:
@@ -24,6 +48,388 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /mission-control:
+    get:
+      operationId: getMissionControl
+      tags: [mission-control]
+      summary: Get mission control summary
+      responses:
+        "200":
+          description: Mission control summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MissionSummary"
+
+  /vendors:
+    get:
+      operationId: listVendors
+      tags: [vendors]
+      summary: List vendors
+      responses:
+        "200":
+          description: List of vendors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Vendor"
+
+  /vendors/{id}:
+    get:
+      operationId: getVendor
+      tags: [vendors]
+      summary: Get vendor detail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Vendor detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vendor"
+        "404":
+          description: Not found
+
+  /invoices:
+    get:
+      operationId: listInvoices
+      tags: [invoices]
+      summary: List invoices
+      responses:
+        "200":
+          description: List of invoices
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Invoice"
+
+  /cases:
+    get:
+      operationId: listCases
+      tags: [cases]
+      summary: List compliance cases
+      responses:
+        "200":
+          description: List of compliance cases
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ComplianceCase"
+
+  /cases/{id}:
+    get:
+      operationId: getCase
+      tags: [cases]
+      summary: Get a compliance case
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Compliance case
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ComplianceCase"
+        "404":
+          description: Not found
+
+  /cases/{id}/status:
+    patch:
+      operationId: updateCaseStatus
+      tags: [cases]
+      summary: Update a case's kanban status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CaseStatusUpdate"
+      responses:
+        "200":
+          description: Updated case
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ComplianceCase"
+        "404":
+          description: Not found
+
+  /actions:
+    get:
+      operationId: listActions
+      tags: [actions]
+      summary: List AI-generated actions
+      responses:
+        "200":
+          description: List of actions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CaseAction"
+
+  /actions/{id}/status:
+    patch:
+      operationId: updateActionStatus
+      tags: [actions]
+      summary: Update an action's status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActionStatusUpdate"
+      responses:
+        "200":
+          description: Updated action
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CaseAction"
+        "404":
+          description: Not found
+
+  /approvals:
+    get:
+      operationId: listApprovals
+      tags: [approvals]
+      summary: List pending and past approvals
+      responses:
+        "200":
+          description: List of approvals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Approval"
+
+  /approvals/{id}/decision:
+    post:
+      operationId: decideApproval
+      tags: [approvals]
+      summary: Approve, reject, or modify an approval request
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApprovalDecision"
+      responses:
+        "200":
+          description: Updated approval
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Approval"
+        "404":
+          description: Not found
+
+  /alerts:
+    get:
+      operationId: listAlerts
+      tags: [alerts]
+      summary: List alerts
+      responses:
+        "200":
+          description: List of alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Alert"
+
+  /alerts/{id}/read:
+    patch:
+      operationId: markAlertRead
+      tags: [alerts]
+      summary: Mark an alert as read
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Updated alert
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Alert"
+        "404":
+          description: Not found
+
+  /knowledge-graph:
+    get:
+      operationId: getKnowledgeGraph
+      tags: [knowledge-graph]
+      summary: Get the full knowledge graph
+      responses:
+        "200":
+          description: Knowledge graph nodes and edges
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KnowledgeGraphData"
+
+  /knowledge-graph/nodes/{id}:
+    get:
+      operationId: getKnowledgeGraphNode
+      tags: [knowledge-graph]
+      summary: Get detail for a single knowledge graph node
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Node detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KnowledgeGraphNodeDetail"
+        "404":
+          description: Not found
+
+  /reports/generate:
+    post:
+      operationId: generateReport
+      tags: [reports]
+      summary: Generate a report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportRequest"
+      responses:
+        "200":
+          description: Generated report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportResult"
+
+  /reports/export/csv:
+    get:
+      operationId: exportCasesCsv
+      tags: [reports]
+      summary: Export compliance cases as CSV
+      responses:
+        "200":
+          description: CSV export
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CsvExportResult"
+
+  /uploads:
+    post:
+      operationId: uploadGstFile
+      tags: [uploads]
+      summary: Upload a GST return CSV file
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadInput"
+      responses:
+        "201":
+          description: Upload processed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadResult"
+        "400":
+          description: Invalid file
+
+  /uploads/status:
+    get:
+      operationId: getUploadStatus
+      tags: [uploads]
+      summary: Get status of GST file uploads
+      responses:
+        "200":
+          description: Upload status per return type
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UploadStatus"
+
+  /reconciliation/run:
+    post:
+      operationId: runReconciliation
+      tags: [reconciliation]
+      summary: Run GST reconciliation across uploaded returns
+      responses:
+        "200":
+          description: Reconciliation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReconciliationResult"
+
+  /copilot/query:
+    post:
+      operationId: queryCopilot
+      tags: [copilot]
+      summary: Ask the AI GST Copilot a question
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CopilotQuery"
+      responses:
+        "200":
+          description: Copilot answer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CopilotResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +440,514 @@ components:
       required:
         - status
 
+    VendorStatus:
+      type: string
+      enum: [compliant, at_risk, high_risk]
+
+    Vendor:
+      type: object
+      required:
+        - id
+        - name
+        - gstin
+        - riskScore
+        - complianceScore
+        - historicalBehavior
+        - recoveryProbability
+        - pendingCases
+        - avgResponseTimeDays
+        - status
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        gstin: { type: string }
+        riskScore: { type: number }
+        complianceScore: { type: number }
+        historicalBehavior: { type: string }
+        recoveryProbability: { type: number }
+        pendingCases: { type: integer }
+        avgResponseTimeDays: { type: number }
+        status:
+          $ref: "#/components/schemas/VendorStatus"
+
+    InvoiceSource:
+      type: string
+      enum: [gstr1, gstr2b, gstr3b]
+
+    Invoice:
+      type: object
+      required:
+        - id
+        - invoiceNumber
+        - vendorId
+        - vendorName
+        - source
+        - invoiceDate
+        - taxableValue
+        - gstAmount
+        - itcAmount
+        - matched
+        - mismatchReason
+      properties:
+        id: { type: integer }
+        invoiceNumber: { type: string }
+        vendorId: { type: integer }
+        vendorName: { type: string }
+        source:
+          $ref: "#/components/schemas/InvoiceSource"
+        invoiceDate:
+          type: string
+          format: date
+        taxableValue: { type: number }
+        gstAmount: { type: number }
+        itcAmount: { type: number }
+        matched: { type: boolean }
+        mismatchReason:
+          type: ["string", "null"]
+
+    CasePriority:
+      type: string
+      enum: [low, medium, high, critical]
+
+    CaseStatus:
+      type: string
+      enum: [queued, planning, executing, waiting, escalated, resolved]
+
+    ComplianceCase:
+      type: object
+      required:
+        - id
+        - caseNumber
+        - vendorId
+        - vendorName
+        - invoiceId
+        - itcAmount
+        - priority
+        - status
+        - recoveryPlan
+        - dueDate
+        - owner
+        - confidenceScore
+        - businessImpact
+        - createdAt
+        - updatedAt
+      properties:
+        id: { type: integer }
+        caseNumber: { type: string }
+        vendorId: { type: integer }
+        vendorName: { type: string }
+        invoiceId:
+          type: ["integer", "null"]
+        itcAmount: { type: number }
+        priority:
+          $ref: "#/components/schemas/CasePriority"
+        status:
+          $ref: "#/components/schemas/CaseStatus"
+        recoveryPlan: { type: string }
+        dueDate:
+          type: string
+          format: date
+        owner: { type: string }
+        confidenceScore: { type: number }
+        businessImpact: { type: string }
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    CaseStatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          $ref: "#/components/schemas/CaseStatus"
+
+    ActionType:
+      type: string
+      enum:
+        [
+          draft_email,
+          schedule_reminder,
+          generate_audit_report,
+          request_approval,
+          escalate_vendor,
+          track_progress,
+        ]
+
+    ActionStatus:
+      type: string
+      enum: [pending, in_progress, completed]
+
+    CaseAction:
+      type: object
+      required:
+        - id
+        - caseId
+        - caseNumber
+        - type
+        - status
+        - title
+        - content
+        - createdAt
+      properties:
+        id: { type: integer }
+        caseId: { type: integer }
+        caseNumber: { type: string }
+        type:
+          $ref: "#/components/schemas/ActionType"
+        status:
+          $ref: "#/components/schemas/ActionStatus"
+        title: { type: string }
+        content: { type: string }
+        createdAt:
+          type: string
+          format: date-time
+
+    ActionStatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          $ref: "#/components/schemas/ActionStatus"
+
+    ApprovalStatus:
+      type: string
+      enum: [pending, approved, rejected, modified]
+
+    Approval:
+      type: object
+      required:
+        - id
+        - actionId
+        - caseId
+        - caseNumber
+        - title
+        - summary
+        - aiReasoning
+        - status
+        - requestedAt
+        - decidedAt
+        - notes
+      properties:
+        id: { type: integer }
+        actionId: { type: integer }
+        caseId: { type: integer }
+        caseNumber: { type: string }
+        title: { type: string }
+        summary: { type: string }
+        aiReasoning: { type: string }
+        status:
+          $ref: "#/components/schemas/ApprovalStatus"
+        requestedAt:
+          type: string
+          format: date-time
+        decidedAt:
+          type: ["string", "null"]
+          format: date-time
+        notes:
+          type: ["string", "null"]
+
+    ApprovalDecisionType:
+      type: string
+      enum: [approve, reject, modify]
+
+    ApprovalDecision:
+      type: object
+      required: [decision]
+      properties:
+        decision:
+          $ref: "#/components/schemas/ApprovalDecisionType"
+        notes:
+          type: ["string", "null"]
+
+    AlertType:
+      type: string
+      enum:
+        [
+          high_risk_vendor,
+          approval_required,
+          deadline_approaching,
+          vendor_responded,
+          case_resolved,
+          itc_recovered,
+        ]
+
+    AlertSeverity:
+      type: string
+      enum: [info, warning, critical]
+
+    Alert:
+      type: object
+      required:
+        - id
+        - type
+        - severity
+        - message
+        - relatedCaseId
+        - relatedVendorId
+        - createdAt
+        - read
+      properties:
+        id: { type: integer }
+        type:
+          $ref: "#/components/schemas/AlertType"
+        severity:
+          $ref: "#/components/schemas/AlertSeverity"
+        message: { type: string }
+        relatedCaseId:
+          type: ["integer", "null"]
+        relatedVendorId:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+          format: date-time
+        read: { type: boolean }
+
+    KnowledgeGraphNode:
+      type: object
+      required: [id, type, label, data]
+      properties:
+        id: { type: string }
+        type:
+          type: string
+          enum:
+            [
+              vendor,
+              invoice,
+              buyer,
+              gst_return,
+              compliance_case,
+              task,
+              approval,
+              reminder,
+              resolution,
+            ]
+        label: { type: string }
+        data:
+          type: object
+          additionalProperties: true
+
+    KnowledgeGraphEdge:
+      type: object
+      required: [id, source, target, relation]
+      properties:
+        id: { type: string }
+        source: { type: string }
+        target: { type: string }
+        relation: { type: string }
+
+    KnowledgeGraphData:
+      type: object
+      required: [nodes, edges]
+      properties:
+        nodes:
+          type: array
+          items:
+            $ref: "#/components/schemas/KnowledgeGraphNode"
+        edges:
+          type: array
+          items:
+            $ref: "#/components/schemas/KnowledgeGraphEdge"
+
+    KnowledgeGraphNodeDetail:
+      type: object
+      required: [node, businessImpact, relationships, currentWorkflow]
+      properties:
+        node:
+          $ref: "#/components/schemas/KnowledgeGraphNode"
+        businessImpact: { type: string }
+        relationships:
+          type: array
+          items:
+            type: string
+        currentWorkflow: { type: string }
+
+    ReportType:
+      type: string
+      enum: [executive_summary, risk_report, compliance_report]
+
+    ReportRequest:
+      type: object
+      required: [type]
+      properties:
+        type:
+          $ref: "#/components/schemas/ReportType"
+
+    ReportSection:
+      type: object
+      required: [heading, body]
+      properties:
+        heading: { type: string }
+        body: { type: string }
+
+    ReportResult:
+      type: object
+      required: [type, title, generatedAt, content, sections]
+      properties:
+        type:
+          $ref: "#/components/schemas/ReportType"
+        title: { type: string }
+        generatedAt:
+          type: string
+          format: date-time
+        content: { type: string }
+        sections:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReportSection"
+
+    CsvExportResult:
+      type: object
+      required: [fileName, csv]
+      properties:
+        fileName: { type: string }
+        csv: { type: string }
+
+    UploadType:
+      type: string
+      enum: [gstr1, gstr2b, gstr3b]
+
+    UploadInput:
+      type: object
+      required: [type, fileName, content]
+      properties:
+        type:
+          $ref: "#/components/schemas/UploadType"
+        fileName: { type: string }
+        content: { type: string }
+
+    UploadResult:
+      type: object
+      required: [id, type, fileName, rowsProcessed, uploadedAt]
+      properties:
+        id: { type: integer }
+        type:
+          $ref: "#/components/schemas/UploadType"
+        fileName: { type: string }
+        rowsProcessed: { type: integer }
+        uploadedAt:
+          type: string
+          format: date-time
+
+    UploadStatus:
+      type: object
+      required:
+        [type, uploaded, fileName, rowsProcessed, uploadedAt]
+      properties:
+        type:
+          $ref: "#/components/schemas/UploadType"
+        uploaded: { type: boolean }
+        fileName:
+          type: ["string", "null"]
+        rowsProcessed:
+          type: ["integer", "null"]
+        uploadedAt:
+          type: ["string", "null"]
+          format: date-time
+
+    ReconciliationResult:
+      type: object
+      required:
+        [
+          casesCreated,
+          mismatchesFound,
+          invoicesProcessed,
+          itcAtRisk,
+          ranAt,
+        ]
+      properties:
+        casesCreated: { type: integer }
+        mismatchesFound: { type: integer }
+        invoicesProcessed: { type: integer }
+        itcAtRisk: { type: number }
+        ranAt:
+          type: string
+          format: date-time
+
+    AiActivity:
+      type: object
+      required: [id, description, timestamp, status]
+      properties:
+        id: { type: string }
+        description: { type: string }
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [running, completed]
+
+    AiTimelineEvent:
+      type: object
+      required: [id, timestamp, title, description]
+      properties:
+        id: { type: string }
+        timestamp:
+          type: string
+          format: date-time
+        title: { type: string }
+        description: { type: string }
+
+    CurrentTask:
+      type: object
+      required: [id, title, status, progress]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        status:
+          type: string
+          enum: [in_progress, queued, completed]
+        progress: { type: number }
+
+    MissionSummary:
+      type: object
+      required:
+        - itcAtRisk
+        - recoverableItc
+        - pendingApprovals
+        - activeCases
+        - casesResolved
+        - totalVendors
+        - highRiskVendors
+        - aiActivities
+        - timeline
+        - currentTasks
+      properties:
+        itcAtRisk: { type: number }
+        recoverableItc: { type: number }
+        pendingApprovals: { type: integer }
+        activeCases: { type: integer }
+        casesResolved: { type: integer }
+        totalVendors: { type: integer }
+        highRiskVendors: { type: integer }
+        aiActivities:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiActivity"
+        timeline:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiTimelineEvent"
+        currentTasks:
+          type: array
+          items:
+            $ref: "#/components/schemas/CurrentTask"
+
+    CopilotQuery:
+      type: object
+      required: [question]
+      properties:
+        question:
+          type: string
+          minLength: 1
+
+    CopilotResponse:
+      type: object
+      required: [answer, generatedAt]
+      properties:
+        answer: { type: string }
+        generatedAt:
+          type: string
+          format: date-time
