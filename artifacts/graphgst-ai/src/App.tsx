@@ -9,6 +9,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Shell } from '@/components/layout/Shell';
 
 // Pages
+import Landing from '@/pages/Landing';
 import Login from '@/pages/Login';
 import MissionControl from '@/pages/MissionControl';
 import Cases from '@/pages/Cases';
@@ -27,11 +28,12 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <Switch>
+      <Route path="/" component={Landing} />
       <Route path="/login" component={Login} />
       <Route path="*">
         <Shell>
           <Switch>
-            <Route path="/" component={MissionControl} />
+            <Route path="/dashboard" component={MissionControl} />
             <Route path="/cases" component={Cases} />
             <Route path="/operations" component={Operations} />
             <Route path="/actions" component={Actions} />

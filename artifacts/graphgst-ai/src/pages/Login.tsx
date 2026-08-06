@@ -9,18 +9,19 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
+  const handleLogin = (isGuest: boolean, e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!isGuest && !email) return;
     
     setLoading(true);
-    // Simulate auth check
+    // Simulate auth check or guest login
     setTimeout(() => {
+      localStorage.setItem("graphgst_auth", isGuest ? "guest_token" : "admin_token");
       toast({
         title: "Authentication successful",
-        description: "Welcome to GraphGST AI Mission Control.",
+        description: isGuest ? "Welcome, Guest Operator." : "Welcome to GraphGST AI Mission Control.",
       });
-      setLocation("/");
+      setLocation("/dashboard");
     }, 1200);
   };
 
@@ -39,7 +40,7 @@ export default function Login() {
           {/* Decorative background glow */}
           <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/10 blur-[50px] rounded-full pointer-events-none" />
           
-          <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
+          <form onSubmit={(e) => handleLogin(false, e)} className="space-y-6 relative z-10">
             <div className="space-y-2">
               <label htmlFor="email" className="text-xs font-mono font-medium text-muted-foreground uppercase tracking-widest">Operator Identity</label>
               <input 
@@ -64,20 +65,31 @@ export default function Login() {
               />
             </div>
 
-            <button 
-              type="submit" 
-              disabled={loading}
-              className="w-full bg-primary text-primary-foreground font-medium py-3 px-4 rounded-md hover:bg-primary/90 transition-colors flex items-center justify-center group disabled:opacity-70"
-            >
-              {loading ? (
-                <Loader2 className="h-5 w-5 animate-spin" />
-              ) : (
-                <>
-                  Initialize Session
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </>
-              )}
-            </button>
+            <div className="flex flex-col space-y-3">
+              <button 
+                type="submit" 
+                disabled={loading}
+                className="w-full bg-primary text-primary-foreground font-medium py-3 px-4 rounded-md hover:bg-primary/90 transition-colors flex items-center justify-center group disabled:opacity-70"
+              >
+                {loading ? (
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                ) : (
+                  <>
+                    Initialize Session
+                    <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </>
+                )}
+              </button>
+              
+              <button 
+                type="button" 
+                onClick={() => handleLogin(true)}
+                disabled={loading}
+                className="w-full bg-secondary/50 text-foreground font-medium py-3 px-4 rounded-md hover:bg-secondary/80 border border-border transition-colors flex items-center justify-center disabled:opacity-70"
+              >
+                Login as Guest (Demo)
+              </button>
+            </div>
           </form>
           
           <div className="mt-6 pt-6 border-t border-border flex items-center justify-center">
