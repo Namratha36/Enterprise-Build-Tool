@@ -13,6 +13,10 @@ else:
         settings.async_database_url,
         pool_pre_ping=True,
         echo=False,
+        connect_args={
+            "prepared_statement_cache_size": 0,
+            "statement_cache_size": 0,
+        },
     )
     AsyncSessionLocal = async_sessionmaker(
         engine, class_=AsyncSession, expire_on_commit=False
